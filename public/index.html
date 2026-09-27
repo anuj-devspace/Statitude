@@ -368,9 +368,36 @@
             <button class="chip" onclick="quickFetch('/api/tasks/search?municipality=PMC')">PMC Tasks</button>
             <button class="chip" onclick="quickFetch('/api/tasks/search?municipality=BMC')">BMC Tasks</button>
             <button class="chip" onclick="quickFetch('/api/tasks/search?q=passport')">Passport Flow</button>
+            <button class="chip" onclick="quickFetch('/api/chat/status')">AI Status</button>
+            <button class="chip" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);" onclick="openLiveMapRoute()">🗺️ Open Route in Google Maps</button>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- CIVICBOT AI CHATBOT CARD -->
+    <div class="card" style="margin-top: 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 8px;">
+        <div class="card-title">🤖 3. CivicBot AI Assistant (Google Gemini Powered)</div>
+        <span id="aiBadge" class="status-badge" style="background: rgba(99, 102, 241, 0.2); color: #818cf8;">POST /api/chat</span>
+      </div>
+      <div class="card-desc">Have a doubt? Ask about office visits, timings, required documents, or processes across Maharashtra municipalities. Grounded with live database tasks.</div>
+
+      <div class="quick-buttons" style="flex-wrap: wrap; margin-bottom: 0.75rem;">
+        <span style="font-size: 0.75rem; color: var(--text-muted); align-self: center;">Quick Doubts:</span>
+        <button type="button" class="chip" onclick="askPreset('What documents do I need for a birth certificate in Pune?')">Birth Certificate (Pune)</button>
+        <button type="button" class="chip" onclick="askPreset('How to get a Gumasta license in Mumbai BMC?')">Gumasta License (Mumbai)</button>
+        <button type="button" class="chip" onclick="askPreset('Passport police verification me kya lagta hai?')">Passport Police Verification</button>
+      </div>
+
+      <form id="chatForm" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <input type="text" id="chatInput" placeholder="Type your doubt here (e.g. Can I open a shop without a physical lease in Pune?)..." required style="flex: 1; min-width: 250px;">
+        <button type="submit" class="btn btn-primary" id="btnChat" style="white-space: nowrap; width: auto; padding: 0.75rem 1.5rem;">
+          Ask CivicBot ✨
+        </button>
+      </form>
+
+      <div id="chatOutput" style="margin-top: 1rem; display: none; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; font-size: 0.88rem; line-height: 1.6; white-space: pre-wrap;"></div>
     </div>
 
     <!-- RESPONSE VIEWER -->
@@ -379,7 +406,7 @@
         <div class="card-title">📡 Server Response Output</div>
         <div id="statusBadge" class="status-badge">Ready</div>
       </div>
-      <pre id="jsonOutput">// Click "Create Account" or "Sign In" to see live API responses here</pre>
+      <pre id="jsonOutput">// Click "Create Account", "Sign In", or "Ask CivicBot" to see live API responses here</pre>
       <div id="tokenContainer" class="token-bar" style="display: none;">
         <strong>Active JWT Token:</strong> <span id="tokenText"></span>
       </div>
@@ -482,6 +509,68 @@
         renderResponse(500, { error: err.message });
       }
     }
+
+    async function openLiveMapRoute() {
+      try {
+        const res = await fetch(`${baseUrl}/api/tasks/search?municipality=PMC`);
+        const tasks = await res.json();
+        if (tasks && tasks[0]?.googleMapsDirectionsUrl) {
+          window.open(tasks[0].googleMapsDirectionsUrl, '_blank');
+          renderResponse(200, {
+            message: "Opened Google Maps directions path for: " + tasks[0].title,
+            googleMapsDirectionsUrl: tasks[0].googleMapsDirectionsUrl,
+            totalStops: tasks[0].totalMapStops,
+            note: "Opens official Google Maps directions with all office stops preloaded in order."
+          });
+        }
+      } catch (err) {
+        renderResponse(500, { error: err.message });
+      }
+    }
+
+    // CIVICBOT CHAT
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatOutput = document.getElementById('chatOutput');
+    const btnChat = document.getElementById('btnChat');
+
+    function askPreset(doubt) {
+      chatInput.value = doubt;
+      chatForm.dispatchEvent(new Event('submit'));
+    }
+
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      btnChat.disabled = true;
+      btnChat.textContent = "Thinking...";
+      chatOutput.style.display = "block";
+      chatOutput.innerHTML = "<em>CivicBot is checking municipal rules...</em>";
+
+      try {
+        const res = await fetch(`${baseUrl}/api/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message })
+        });
+        const data = await res.json();
+        renderResponse(res.status, data);
+
+        if (data.reply) {
+          chatOutput.innerHTML = `<strong>🤖 CivicBot (${data.model || 'AI'}):</strong>\n\n${data.reply}`;
+        } else {
+          chatOutput.innerHTML = `<span style="color: #ef4444;">❌ Error: ${data.error || 'Failed to get answer'}</span>`;
+        }
+      } catch (err) {
+        renderResponse(500, { error: err.message });
+        chatOutput.innerHTML = `<span style="color: #ef4444;">❌ Request Failed: ${err.message}</span>`;
+      } finally {
+        btnChat.disabled = false;
+        btnChat.textContent = "Ask CivicBot ✨";
+      }
+    });
   </script>
 </body>
 

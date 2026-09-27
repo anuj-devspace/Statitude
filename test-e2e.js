@@ -134,12 +134,31 @@ async function runTests() {
       const res = await fetch(`${BASE_URL}/tasks/${taskId}`);
       const task = await res.json();
       if (res.ok && task._id === taskId) {
-        logPass(`GET /api/tasks/:id (Fetched "${task.title}" with ${task.steps?.length} steps)`);
+        logPass(
+          `GET /api/tasks/:id (Fetched "${task.title}" with Google Maps directions: ${Boolean(
+            task.googleMapsDirectionsUrl
+          )})`
+        );
       } else {
         throw new Error(task.error || "Task not found");
       }
     } catch (err) {
       logFail("GET /api/tasks/:id", err.message);
+    }
+
+    // 5b. Tasks: Get Google Maps route & stops
+    try {
+      const res = await fetch(`${BASE_URL}/tasks/${taskId}/map`);
+      const mapData = await res.json();
+      if (res.ok && mapData.googleMapsDirectionsUrl && Array.isArray(mapData.stops)) {
+        logPass(
+          `GET /api/tasks/:id/map (Generated Google Maps path with ${mapData.totalStops} office stop(s))`
+        );
+      } else {
+        throw new Error("Failed to generate Google Maps route");
+      }
+    } catch (err) {
+      logFail("GET /api/tasks/:id/map", err.message);
     }
   }
 
@@ -230,6 +249,43 @@ async function runTests() {
     } catch (err) {
       logFail("PATCH /api/admin/feedback/:id", err.message);
     }
+  }
+
+  // 10. AI Chatbot: Check status
+  try {
+    const res = await fetch(`${BASE_URL}/chat/status`);
+    const statusData = await res.json();
+    if (res.ok && statusData.model) {
+      logPass(
+        `GET /api/chat/status (Gemini Model: ${statusData.model}, Configured: ${statusData.configured})`
+      );
+    } else {
+      throw new Error("Failed to get chatbot status");
+    }
+  } catch (err) {
+    logFail("GET /api/chat/status", err.message);
+  }
+
+  // 11. AI Chatbot: Ask citizen query with grounding
+  try {
+    const res = await fetch(`${BASE_URL}/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: "What documents do I need for birth certificate in Pune?",
+        municipality: "PMC",
+      }),
+    });
+    const chatData = await res.json();
+    if (res.ok && chatData.reply) {
+      logPass(
+        `POST /api/chat (CivicBot responded via [${chatData.source}] with ${chatData.relevantTasks?.length || 0} grounded task(s))`
+      );
+    } else {
+      throw new Error(chatData.error || "CivicBot failed to respond");
+    }
+  } catch (err) {
+    logFail("POST /api/chat", err.message);
   }
 
   console.log(`\n${colors.cyan}=== Test Run Completed ===${colors.reset}\n`);
