@@ -1,0 +1,165 @@
+### CivicFlow API — Interactive Test Suite
+### Use with VS Code extension "REST Client" or import into Thunder Client / Postman.
+### Variables
+@baseUrl = http://localhost:5000/api
+@userEmail = priya@example.com
+@userPassword = User@1234
+@adminEmail = admin@civicflow.in
+@adminPassword = Admin@1234
+
+### 1. Health Check
+GET {{baseUrl}}/health
+Content-Type: application/json
+
+### ----------------------------------------------------
+### AUTHENTICATION
+### ----------------------------------------------------
+
+### 2. Login as Demo User
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{userEmail}}",
+  "password": "{{userPassword}}"
+}
+
+### 3. Login as Admin
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### Store token dynamically (in REST Client extension)
+@userToken = {{loginUser.response.body.token}}
+@adminToken = {{loginAdmin.response.body.token}}
+
+### 4. Register a New User (with municipality)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Aarav Patel",
+  "email": "aarav.test@example.com",
+  "password": "Password@123",
+  "language": "mr",
+  "municipality": "BMC"
+}
+
+### ----------------------------------------------------
+### MUNICIPALITIES & TASKS
+### ----------------------------------------------------
+
+### 5. Get All Supported Maharashtra Municipalities
+GET {{baseUrl}}/tasks/meta/municipalities
+Content-Type: application/json
+
+### 6. Search Tasks for Pune (PMC only)
+GET {{baseUrl}}/tasks/search?municipality=PMC
+Content-Type: application/json
+
+### 7. Search Tasks for Mumbai (BMC only: Gumasta License)
+GET {{baseUrl}}/tasks/search?municipality=BMC&q=gumasta
+Content-Type: application/json
+
+### 8. Search Tasks (Fuzzy Match: "passport")
+GET {{baseUrl}}/tasks/search?q=passport
+Content-Type: application/json
+
+### 9. List All Tasks (Empty query)
+# @name listAllTasks
+GET {{baseUrl}}/tasks/search?q=
+Content-Type: application/json
+
+### Grab First Task ID from response
+@firstTaskId = {{listAllTasks.response.body.0._id}}
+
+### 8. Get Single Task By ID
+GET {{baseUrl}}/tasks/{{firstTaskId}}
+Content-Type: application/json
+
+### 9. Create Task (Admin Only)
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Apply for Water Supply Connection",
+  "keywords": ["water", "pipeline", "PMC", "meter", "utility"],
+  "category": "Utilities",
+  "steps": [
+    {
+      "stepId": "water-1",
+      "title": "Submit Water Connection Form at Ward Office",
+      "officeType": "PMC Water Works Department",
+      "address": "PMC Water Works Dept, Swargate, Pune 411042",
+      "geo": { "lat": 18.5018, "lng": 73.8587 },
+      "requiredDocuments": [
+        { "name": "Property Tax Receipt", "official": true },
+        { "name": "Building Sanction Plan", "official": true }
+      ],
+      "estimatedCost": 2500,
+      "estimatedDurationMins": 45,
+      "officeTimings": "10:30 AM – 4:00 PM, Mon–Fri",
+      "holidayNotes": "Closed on government holidays",
+      "dependsOn": []
+    }
+  ]
+}
+
+### ----------------------------------------------------
+### USER PROGRESS & STEP COMPLETION
+### ----------------------------------------------------
+
+### 10. Get User Progress for a Task
+GET {{baseUrl}}/progress/{{firstTaskId}}
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+### 11. Mark Step as Completed
+POST {{baseUrl}}/progress/{{firstTaskId}}
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "stepId": "biz-1"
+}
+
+### ----------------------------------------------------
+### FEEDBACK & ADMIN REVIEW
+### ----------------------------------------------------
+
+### 12. Submit Feedback for a Task / Step
+# @name submitFeedback
+POST {{baseUrl}}/feedback
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "taskId": "{{firstTaskId}}",
+  "stepId": "biz-1",
+  "rating": 5,
+  "comment": "Officer was helpful, verification took 20 minutes.",
+  "flaggedOutdated": false
+}
+
+@feedbackId = {{submitFeedback.response.body._id}}
+
+### 13. Admin: List All Feedback
+GET {{baseUrl}}/admin/feedback?status=pending
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+### 14. Admin: Update Feedback Status to Reviewed
+PATCH {{baseUrl}}/admin/feedback/{{feedbackId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "reviewed"
+}
