@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicFlow — API Testbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(23, 31, 51, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: #3b82f6;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --code-bg: #080c14;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 75%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.85rem;
+      color: #34d399;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 850px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      background: rgba(11, 15, 25, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--border-focus);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      padding: 0.55rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .quick-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .response-card {
+      margin-top: 1.5rem;
+    }
+
+    .response-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .status-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .status-2xx {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+    }
+
+    .status-4xx,
+    .status-5xx {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #93c5fd;
+      max-height: 380px;
+    }
+
+    .token-bar {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      word-break: break-all;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="badge-icon">🏛️</div>
+        <div>
+          <h1>CivicFlow API Testbench</h1>
+          <div class="subtitle">Test Authentication & Civic Tasks without a frontend</div>
+        </div>
+      </div>
+      <div id="healthBadge" class="status-pill">
+        <div class="dot"></div>
+        <span id="healthText">Connecting...</span>
+      </div>
+    </header>
+
+    <div class="layout-grid">
+      <!-- SIGNUP CARD -->
+      <div class="card">
+        <div class="card-title">📝 1. Sign Up (Register)</div>
+        <div class="card-desc">POST /api/auth/register</div>
+
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" value="Anuj Gupta" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" value="anuj.dev@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" value="Password@123" required>
+          </div>
+          <div class="form-group">
+            <label for="regMunicipality">Maharashtra Municipality</label>
+            <select id="regMunicipality">
+              <option value="PMC">PMC (Pune Municipal Corporation)</option>
+              <option value="BMC">BMC (Brihanmumbai / Mumbai)</option>
+              <option value="PCMC">PCMC (Pimpri Chinchwad)</option>
+              <option value="NMMC">NMMC (Navi Mumbai)</option>
+              <option value="TMC">TMC (Thane)</option>
+              <option value="SMC">SMC (Solapur)</option>
+              <option value="STATEWIDE">STATEWIDE (All Maharashtra)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" id="btnSignup">
+            🚀 Create Account & Get Token
+          </button>
+        </form>
+      </div>
+
+      <!-- LOGIN CARD -->
+      <div class="card">
+        <div class="card-title">🔐 2. Login</div>
+        <div class="card-desc">POST /api/auth/login</div>
+
+        <div class="quick-buttons">
+          <span style="font-size: 0.75rem; color: var(--text-muted); align-self: center;">Fill Preset:</span>
+          <button type="button" class="chip" onclick="fillLogin('priya@example.com', 'User@1234')">User (Priya)</button>
+          <button type="button" class="chip" onclick="fillLogin('admin@civicflow.in', 'Admin@1234')">Admin</button>
+          <button type="button" class="chip" onclick="useSignedUp()">Last Registered</button>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" value="priya@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" value="User@1234" required>
+          </div>
+          <button type="submit" class="btn btn-primary" id="btnLogin">
+            🔑 Sign In
+          </button>
+        </form>
+
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+          <div class="card-title" style="font-size: 1rem;">⚡ Quick API Calls</div>
+          <div style="display: flex; gap: 8px; margin-top: 0.75rem; flex-wrap: wrap;">
+            <button class="chip" onclick="quickFetch('/api/tasks/meta/municipalities')">List Municipalities</button>
+            <button class="chip" onclick="quickFetch('/api/tasks/search?municipality=PMC')">PMC Tasks</button>
+            <button class="chip" onclick="quickFetch('/api/tasks/search?municipality=BMC')">BMC Tasks</button>
+            <button class="chip" onclick="quickFetch('/api/tasks/search?q=passport')">Passport Flow</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESPONSE VIEWER -->
+    <div class="card response-card">
+      <div class="response-header">
+        <div class="card-title">📡 Server Response Output</div>
+        <div id="statusBadge" class="status-badge">Ready</div>
+      </div>
+      <pre id="jsonOutput">// Click "Create Account" or "Sign In" to see live API responses here</pre>
+      <div id="tokenContainer" class="token-bar" style="display: none;">
+        <strong>Active JWT Token:</strong> <span id="tokenText"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const baseUrl = window.location.origin;
+
+    // Check health on load
+    async function checkHealth() {
+      try {
+        const res = await fetch(`${baseUrl}/api/health`);
+        const data = await res.json();
+        if (data.status === 'ok') {
+          document.getElementById('healthBadge').className = 'status-pill';
+          document.getElementById('healthText').textContent = `Online (Uptime: ${Math.round(data.uptime)}s)`;
+        }
+      } catch (err) {
+        document.getElementById('healthBadge').style.borderColor = '#ef4444';
+        document.getElementById('healthText').textContent = 'Server Offline';
+      }
+    }
+    checkHealth();
+
+    function renderResponse(status, data) {
+      const badge = document.getElementById('statusBadge');
+      badge.textContent = `Status: ${status}`;
+      badge.className = 'status-badge ' + (status >= 200 && status < 300 ? 'status-2xx' : 'status-4xx');
+      document.getElementById('jsonOutput').textContent = JSON.stringify(data, null, 2);
+
+      if (data && data.token) {
+        document.getElementById('tokenContainer').style.display = 'block';
+        document.getElementById('tokenText').textContent = data.token;
+        localStorage.setItem('civicflow_token', data.token);
+      }
+    }
+
+    // SIGNUP
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('regName').value,
+        email: document.getElementById('regEmail').value,
+        password: document.getElementById('regPassword').value,
+        municipality: document.getElementById('regMunicipality').value,
+        language: 'en'
+      };
+
+      try {
+        const res = await fetch(`${baseUrl}/api/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        renderResponse(res.status, data);
+      } catch (err) {
+        renderResponse(500, { error: err.message });
+      }
+    });
+
+    // LOGIN
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        email: document.getElementById('loginEmail').value,
+        password: document.getElementById('loginPassword').value
+      };
+
+      try {
+        const res = await fetch(`${baseUrl}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        renderResponse(res.status, data);
+      } catch (err) {
+        renderResponse(500, { error: err.message });
+      }
+    });
+
+    function fillLogin(email, pass) {
+      document.getElementById('loginEmail').value = email;
+      document.getElementById('loginPassword').value = pass;
+    }
+
+    function useSignedUp() {
+      document.getElementById('loginEmail').value = document.getElementById('regEmail').value;
+      document.getElementById('loginPassword').value = document.getElementById('regPassword').value;
+    }
+
+    async function quickFetch(endpoint) {
+      try {
+        const res = await fetch(`${baseUrl}${endpoint}`);
+        const data = await res.json();
+        renderResponse(res.status, data);
+      } catch (err) {
+        renderResponse(500, { error: err.message });
+      }
+    }
+  </script>
+</body>
+
+</html>
