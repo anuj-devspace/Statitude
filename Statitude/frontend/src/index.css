@@ -1,0 +1,348 @@
+/* ── Statitude Design Tokens ──────────────────────────────
+   Palette from the brand system:
+   Dossier Navy  #16233A   — primary dark surface
+   Brass Seal    #A97B2E   — warm gold accent
+   Grace Sage    #5C7256   — trust / verified green
+   Parchment     #EDE7D8   — light paper background
+   Rare Wax      #8A3D3E   — error / warning red
+   ──────────────────────────────────────────────────────── */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500;1,9..144,600;1,9..144,700&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* ─ Brand palette ─ */
+    --color-navy:      22 35 58;       /* #16233A */
+    --color-brass:     169 123 46;     /* #A97B2E */
+    --color-sage:      92 114 86;      /* #5C7256 */
+    --color-parchment: 237 231 216;    /* #EDE7D8 */
+    --color-wax:       138 61 62;      /* #8A3D3E */
+    --color-ink:       42 38 34;       /* #2A2622 */
+
+    /* ─ Semantic tokens ─ */
+    --color-bg:        var(--color-parchment);
+    --color-surface:   255 253 248;
+    --color-text:      var(--color-ink);
+    --color-muted:     140 132 120;
+    --color-border:    210 200 185;
+
+    /* ─ Confidence chip colors ─ */
+    --chip-official:   var(--color-sage);
+    --chip-practice:   var(--color-brass);
+    --chip-unknown:    var(--color-muted);
+    --chip-needs-confirm: var(--color-wax);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: rgb(var(--color-parchment));
+    color: rgb(var(--color-ink));
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─ Serif display type ─ */
+  .font-display {
+    font-family: "Fraunces", "Georgia", serif;
+  }
+
+  /* ─ Selection ─ */
+  ::selection {
+    background-color: rgba(var(--color-brass), 0.25);
+    color: rgb(var(--color-navy));
+  }
+}
+
+@layer components {
+  /* ─ Paper card ─ */
+  .card-paper {
+    @apply bg-white/80 backdrop-blur-sm border border-[rgb(210,200,185)] rounded-lg;
+    box-shadow:
+      0 1px 3px rgba(22, 35, 58, 0.06),
+      0 4px 12px rgba(22, 35, 58, 0.04);
+  }
+
+  /* ─ Dossier tab accent (top border) ─ */
+  .dossier-tab {
+    position: relative;
+  }
+  .dossier-tab::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 3px;
+    background: rgb(var(--color-brass));
+    border-radius: 0 0 2px 2px;
+  }
+
+  /* ─ Brass button ─ */
+  .btn-brass {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-all duration-200;
+    background-color: rgb(var(--color-brass));
+    color: #fff;
+    border-radius: 6px;
+    letter-spacing: 0.01em;
+  }
+  .btn-brass:hover {
+    background-color: rgb(149, 103, 26);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(169, 123, 46, 0.35);
+  }
+  .btn-brass:active {
+    transform: translateY(0);
+  }
+
+  /* ─ Navy button ─ */
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-all duration-200;
+    background-color: rgb(var(--color-navy));
+    color: rgb(var(--color-parchment));
+    border-radius: 6px;
+    border: 1px solid rgba(var(--color-parchment), 0.15);
+  }
+  .btn-navy:hover {
+    background-color: rgb(28, 45, 72);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(22, 35, 58, 0.35);
+  }
+
+  /* ─ Ghost button ─ */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold transition-all duration-200;
+    background: transparent;
+    color: rgb(var(--color-navy));
+    border: 1.5px solid rgb(var(--color-navy));
+    border-radius: 6px;
+  }
+  .btn-ghost:hover {
+    background-color: rgb(var(--color-navy));
+    color: rgb(var(--color-parchment));
+  }
+
+  /* ─ Confidence chips ─ */
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full;
+  }
+  .chip-official {
+    background-color: rgba(var(--chip-official), 0.12);
+    color: rgb(var(--chip-official));
+  }
+  .chip-practice {
+    background-color: rgba(var(--chip-practice), 0.12);
+    color: rgb(var(--chip-practice));
+  }
+  .chip-unknown {
+    background-color: rgba(var(--chip-unknown), 0.12);
+    color: rgb(var(--chip-unknown));
+  }
+  .chip-needs-confirm {
+    background-color: rgba(var(--chip-needs-confirm), 0.12);
+    color: rgb(var(--chip-needs-confirm));
+  }
+
+  /* ─ Section label ─ */
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-[0.15em];
+    color: rgb(var(--color-brass));
+  }
+
+  /* ─ Hairline dividers ─ */
+  .hairline {
+    border: none;
+    height: 1px;
+    background: rgb(var(--color-border));
+  }
+
+  /* ─ Seal emboss effect ─ */
+  .seal-emboss {
+    background: radial-gradient(
+      circle at center,
+      rgba(var(--color-brass), 0.08) 0%,
+      transparent 70%
+    );
+    border: 2px solid rgba(var(--color-brass), 0.15);
+    border-radius: 50%;
+  }
+
+  /* ─ Paper texture overlay ─ */
+  .paper-texture {
+    position: relative;
+  }
+  .paper-texture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─ Graph nodes custom styles ─ */
+  .graph-node-official {
+    border: 2px solid rgb(var(--color-navy));
+    background: rgba(var(--color-navy), 0.95);
+    color: rgb(var(--color-parchment));
+  }
+  .graph-node-practice {
+    border: 2px dashed rgb(var(--color-sage));
+    background: rgba(255, 255, 255, 0.95);
+    color: rgb(var(--color-ink));
+  }
+  .graph-node-needs-confirm {
+    border: 2px solid rgb(var(--color-wax));
+    background: rgba(var(--color-wax), 0.08);
+    color: rgb(var(--color-ink));
+  }
+  .graph-node-done {
+    border: 2px solid rgb(var(--color-brass));
+    background: rgb(var(--color-brass));
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* ─ Smooth text rendering for large serif ─ */
+  .text-smooth {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ─ Navy gradient background ─ */
+  .bg-navy-gradient {
+    background: linear-gradient(
+      180deg,
+      rgb(22, 35, 58) 0%,
+      rgb(18, 28, 48) 100%
+    );
+  }
+
+  .bg-parchment {
+    background-color: rgb(237, 231, 216);
+  }
+
+  /* ─ Text colors ─ */
+  .text-navy { color: rgb(22, 35, 58); }
+  .text-brass { color: rgb(169, 123, 46); }
+  .text-sage { color: rgb(92, 114, 86); }
+  .text-wax { color: rgb(138, 61, 62); }
+  .text-parchment { color: rgb(237, 231, 216); }
+
+  .bg-navy { background-color: rgb(22, 35, 58); }
+  .bg-brass { background-color: rgb(169, 123, 46); }
+  .bg-sage { background-color: rgb(92, 114, 86); }
+
+  .border-navy { border-color: rgb(22, 35, 58); }
+  .border-brass { border-color: rgb(169, 123, 46); }
+
+  /* Scroll-snap for sections */
+  .snap-section {
+    scroll-snap-align: start;
+  }
+}
+
+/* ─ React Flow overrides for Statitude theme ─ */
+.react-flow__background {
+  background-color: rgb(237, 231, 216) !important;
+}
+.react-flow__edge-path {
+  stroke: rgb(22, 35, 58) !important;
+  stroke-width: 2 !important;
+}
+.react-flow__edge-path.animated {
+  stroke-dasharray: 5;
+  animation: dash 1s linear infinite;
+}
+@keyframes dash {
+  to { stroke-dashoffset: -10; }
+}
+.react-flow__controls-button {
+  background: rgb(22, 35, 58) !important;
+  color: rgb(237, 231, 216) !important;
+  border: 1px solid rgba(237, 231, 216, 0.15) !important;
+}
+.react-flow__controls-button:hover {
+  background: rgb(28, 45, 72) !important;
+}
+.react-flow__minimap {
+  border: 1px solid rgb(210, 200, 185) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+/* ─ Custom scrollbar ─ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(var(--color-parchment), 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--color-navy), 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--color-navy), 0.35);
+}
+
+/* ─ Loading seal spin ─ */
+@keyframes seal-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.animate-seal-spin {
+  animation: seal-spin 3s linear infinite;
+}
+
+/* ─ Emboss stamp animation ─ */
+@keyframes stamp-drop {
+  0% {
+    transform: translateY(-120px) scale(1.1);
+    opacity: 0.3;
+    filter: blur(2px);
+  }
+  60% {
+    transform: translateY(5px) scale(0.95);
+    opacity: 1;
+    filter: blur(0);
+  }
+  75% {
+    transform: translateY(-3px) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.animate-stamp-drop {
+  animation: stamp-drop 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ─ Pulse glow for the seal ─ */
+@keyframes seal-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(169, 123, 46, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(169, 123, 46, 0.3), 0 0 60px rgba(169, 123, 46, 0.1);
+  }
+}
+.animate-seal-glow {
+  animation: seal-glow 3s ease-in-out infinite;
+}
