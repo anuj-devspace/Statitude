@@ -11,6 +11,7 @@ import authRoutes from "./routes/auth.js";
 import taskRoutes from "./routes/tasks.js";
 import progressRoutes from "./routes/progress.js";
 import feedbackRoutes from "./routes/feedback.js";
+import chatRoutes from "./routes/chat.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,6 +34,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 app.use("/api/progress", progressRoutes);
+app.use("/api/chat", chatRoutes);
 app.use("/api", feedbackRoutes); // /api/feedback & /api/admin/feedback
 
 /* ─── Root & Health check ───────────────────────────────── */

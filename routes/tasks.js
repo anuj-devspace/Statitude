@@ -2,8 +2,11 @@ import { Router } from "express";
 import { body } from "express-validator";
 import {
   searchTasks,
+  getRecommendations,
   getMunicipalities,
   getTaskById,
+  getTaskMap,
+  getMultiTaskRoute,
   createTask,
   updateTask,
 } from "../controllers/taskController.js";
@@ -14,7 +17,10 @@ const router = Router();
 
 // Public
 router.get("/search", searchTasks);
+router.get("/recommendations", getRecommendations);
 router.get("/meta/municipalities", getMunicipalities);
+router.get("/meta/route", getMultiTaskRoute);
+router.get("/:id/map", getTaskMap);
 router.get("/:id", getTaskById);
 
 // Admin only
