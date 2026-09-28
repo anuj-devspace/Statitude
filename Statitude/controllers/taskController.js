@@ -19,10 +19,12 @@ export const CIVIC_SYNONYMS = {
 
   // Business, Trade & Commercial
   shop: ["shop act", "gumasta", "trade license", "commercial"],
+  shops: ["shop act", "gumasta", "trade license", "commercial"],
   shope: ["shop act", "gumasta", "trade license"],
   dukan: ["shop act", "gumasta", "trade license", "business"],
   dukaan: ["shop act", "gumasta", "trade license", "business"],
-  store: ["shop act", "gumasta", "commercial"],
+  store: ["shop act", "gumasta", "commercial", "trade license", "business registration"],
+  stores: ["shop act", "gumasta", "commercial", "trade license", "business registration"],
   retail: ["shop act", "gumasta", "commercial"],
   business: ["business registration", "udyam", "gumasta", "trade license"],
   startup: ["business registration", "udyam", "msme"],
@@ -41,12 +43,18 @@ export const CIVIC_SYNONYMS = {
   msme: ["udyam", "business registration"],
 
   // Travel, Passport & Abroad
-  passport: ["passport", "travel document", "mea"],
+  passport: ["passport", "travel document", "mea", "police verification"],
+  passports: ["passport", "travel document"],
   pasport: ["passport"],
   abroad: ["passport", "visa", "travel document"],
   foreign: ["passport", "visa"],
   travel: ["passport", "travel document"],
-  flight: ["passport", "travel document"],
+  flight: ["passport", "travel document", "visa"],
+  flights: ["passport", "travel document", "visa"],
+  plane: ["passport", "travel document"],
+  airplane: ["passport", "travel document"],
+  air: ["passport", "travel document"],
+  airport: ["passport", "travel document"],
   visa: ["passport", "travel document"],
   trip: ["passport", "travel document"],
   videsh: ["passport"],
@@ -76,7 +84,7 @@ export const FALLBACK_TASKS = [
     city: "Pune",
     state: "Maharashtra",
     description: "Complete procedure to register a retail shop, business or startup under PMC jurisdiction with Udyam MSME certificate.",
-    keywords: ["business registration", "MSME", "udyam", "shop act", "pune", "PMC", "gumasta", "trade license", "startup"],
+    keywords: ["business registration", "MSME", "udyam", "shop act", "pune", "PMC", "gumasta", "trade license", "startup", "store", "stores", "shop", "shops", "dukan", "dukaan", "retail"],
     category: "Business & Commerce",
     verified: true,
     lastVerifiedAt: "2026-06-15",
@@ -231,7 +239,7 @@ export const FALLBACK_TASKS = [
     city: "Mumbai",
     state: "Maharashtra",
     description: "Official BMC Mumbai Shops & Establishments Registration for shops, offices, restaurants, and outlets across Mumbai.",
-    keywords: ["gumasta", "shop act", "mumbai", "BMC", "commercial", "dukan", "store", "trade license"],
+    keywords: ["gumasta", "shop act", "mumbai", "BMC", "commercial", "dukan", "dukaan", "store", "stores", "shop", "shops", "trade license", "retail", "business"],
     category: "Business & Commerce",
     verified: true,
     lastVerifiedAt: "2026-07-01",
@@ -338,6 +346,209 @@ export const FALLBACK_TASKS = [
         dependsOn: ["bmc-birth-1"]
       }
     ]
+  },
+  {
+    _id: "6ab90071b67adfab2c441ba0",
+    title: "Apply for Trade & Business License (PCMC Pimpri-Chinchwad)",
+    municipality: "PCMC",
+    city: "Pimpri-Chinchwad",
+    state: "Maharashtra",
+    description: "Official procedure for procuring new trade permits, industrial licenses, and commercial shop certificates under PCMC.",
+    keywords: ["trade license", "PCMC", "pimpri", "chinchwad", "factory license", "business", "commercial", "store", "stores", "shop", "shops", "dukan", "dukaan"],
+    category: "Business & Commerce",
+    verified: true,
+    lastVerifiedAt: "2026-07-25",
+    steps: [
+      {
+        stepId: "pcmc-trade-1",
+        title: "Zonal NOC & Property Tax Cleared Certificate",
+        officeType: "PCMC Property Tax & Assessment Department",
+        address: "PCMC Main Bhavan, Mumbai-Pune Highway, Pimpri, Pune 411018",
+        geo: { lat: 18.628, lng: 73.8016 },
+        requiredDocuments: [
+          { name: "Latest PCMC Property Tax Paid Receipt", official: true },
+          { name: "Premises Ownership Deed / Registered Lease", official: true }
+        ],
+        estimatedCost: 200,
+        estimatedDurationMins: 50,
+        estimatedDays: 2,
+        officeTimings: "10:00 AM – 5:00 PM, Mon–Fri",
+        holidayNotes: "Closed on 2nd and 4th Saturday",
+        dependsOn: []
+      },
+      {
+        stepId: "pcmc-trade-2",
+        title: "Apply Online via PCMC Smart Sarathi Portal",
+        officeType: "Online Portal (PCMC Smart Sarathi)",
+        address: "Online — https://smartpcmc.pcmcindia.gov.in",
+        geo: { lat: 18.628, lng: 73.8016 },
+        requiredDocuments: [
+          { name: "Property tax NOC receipt", official: true },
+          { name: "PAN Card of firm / proprietor", official: true },
+          { name: "Building Sanction Layout Plan", official: true }
+        ],
+        estimatedCost: 1200,
+        estimatedDurationMins: 30,
+        estimatedDays: 1,
+        officeTimings: "Online — 24/7",
+        holidayNotes: "",
+        dependsOn: ["pcmc-trade-1"]
+      },
+      {
+        stepId: "pcmc-trade-3",
+        title: "Health & Fire Inspection by PCMC Field Inspector",
+        officeType: "PCMC Health & Sanitation Department",
+        address: "PCMC Health Department, Yashwantrao Chavan Memorial (YCM) Complex, Pimpri 411018",
+        geo: { lat: 18.6231, lng: 73.8062 },
+        requiredDocuments: [
+          { name: "Inspection Form & Application Copy", official: true },
+          { name: "Fire extinguisher certificate", official: true }
+        ],
+        estimatedCost: 0,
+        estimatedDurationMins: 60,
+        estimatedDays: 3,
+        officeTimings: "11:00 AM – 4:00 PM, Mon–Fri",
+        holidayNotes: "Inspector schedule by appointment",
+        dependsOn: ["pcmc-trade-2"]
+      },
+      {
+        stepId: "pcmc-trade-4",
+        title: "Issue of Trade License Certificate (PCMC)",
+        officeType: "PCMC Citizen Service Centre",
+        address: "PCMC Main Bhavan, Pimpri, Pune 411018",
+        geo: { lat: 18.628, lng: 73.8016 },
+        requiredDocuments: [
+          { name: "Final Challan Payment Receipt", official: true }
+        ],
+        estimatedCost: 0,
+        estimatedDurationMins: 15,
+        estimatedDays: 1,
+        officeTimings: "10:30 AM – 5:00 PM, Mon–Fri",
+        holidayNotes: "",
+        dependsOn: ["pcmc-trade-3"]
+      }
+    ]
+  },
+  {
+    _id: "6ab90071b67adfab2c441ba1",
+    title: "Get a New Passport (Fresh Issue - Maharashtra)",
+    municipality: "STATEWIDE",
+    city: "Pune / Mumbai",
+    state: "Maharashtra",
+    description: "End-to-end official procedure to secure an Indian Passport via Ministry of External Affairs (MEA) Passport Seva Kendra.",
+    keywords: [
+      "passport",
+      "new passport",
+      "flight",
+      "flights",
+      "travel",
+      "plane",
+      "airplane",
+      "air",
+      "airport",
+      "international",
+      "visa",
+      "abroad",
+      "videsh",
+      "MEA",
+      "passport seva",
+      "PSK",
+      "pune",
+      "mumbai",
+      "police verification",
+      "identity"
+    ],
+    category: "Identity & Travel",
+    verified: true,
+    lastVerifiedAt: "2026-07-20",
+    steps: [
+      {
+        stepId: "pass-1",
+        title: "Submit Application on Passport Seva Portal",
+        officeType: "Online Portal (MEA — Passport Seva)",
+        address: "Online — https://passportindia.gov.in",
+        geo: { lat: 18.5204, lng: 73.8567 },
+        requiredDocuments: [
+          { name: "Aadhaar Card", official: true },
+          { name: "PAN Card", official: true },
+          { name: "Birth Certificate / 10th Marksheet (DOB proof)", official: true }
+        ],
+        estimatedCost: 1500,
+        estimatedDurationMins: 40,
+        estimatedDays: 1,
+        officeTimings: "Online — 24/7",
+        holidayNotes: "Maintenance 12 AM – 1 AM",
+        dependsOn: []
+      },
+      {
+        stepId: "pass-2",
+        title: "Schedule Appointment at Local PSK (Pune Mundhwa or Mumbai Lower Parel)",
+        officeType: "Online Portal (Passport Seva)",
+        address: "Online — https://passportindia.gov.in/AppointmentAvailability",
+        geo: { lat: 18.5463, lng: 73.9302 },
+        requiredDocuments: [
+          { name: "Application Reference Number (ARN)", official: true }
+        ],
+        estimatedCost: 0,
+        estimatedDurationMins: 15,
+        estimatedDays: 1,
+        officeTimings: "Online — 24/7",
+        holidayNotes: "Slots open daily at 3:00 PM",
+        dependsOn: ["pass-1"]
+      },
+      {
+        stepId: "pass-3",
+        title: "Visit Passport Seva Kendra (PSK) for Biometrics & Verification",
+        officeType: "Passport Seva Kendra (PSK)",
+        address: "PSK Pune, Zero One Building, Mundhwa, Pune 411036 (or PSK Mumbai, Trade Centre, BKC)",
+        geo: { lat: 18.5463, lng: 73.9302 },
+        requiredDocuments: [
+          { name: "Printed ARN Form", official: true },
+          { name: "Original Aadhaar + 2 photocopies", official: true },
+          { name: "Original DOB proof", official: true }
+        ],
+        estimatedCost: 0,
+        estimatedDurationMins: 120,
+        estimatedDays: 1,
+        officeTimings: "8:30 AM – 5:00 PM, Mon–Fri",
+        holidayNotes: "Closed on gazetted holidays. Arrive 30 min before slot.",
+        dependsOn: ["pass-2"]
+      },
+      {
+        stepId: "pass-4",
+        title: "Local Police Station Verification",
+        officeType: "Jurisdictional Police Station",
+        address: "Local Police Station (e.g. Koregaon Park Police Station, Pune 411001)",
+        geo: { lat: 18.5362, lng: 73.8939 },
+        requiredDocuments: [
+          { name: "Police inquiry letter / SMS", official: true },
+          { name: "Address proof & 2 neighbor references", official: true },
+          { name: "Passport photographs", official: false }
+        ],
+        estimatedCost: 0,
+        estimatedDurationMins: 30,
+        estimatedDays: 3,
+        officeTimings: "10:00 AM – 6:00 PM, Mon–Sat",
+        holidayNotes: "",
+        dependsOn: ["pass-3"]
+      },
+      {
+        stepId: "pass-5",
+        title: "Speed Post Delivery of Printed Passport",
+        officeType: "India Post — Speed Post",
+        address: "Applicant registered residential address",
+        geo: { lat: 18.5204, lng: 73.8567 },
+        requiredDocuments: [
+          { name: "Speed Post SMS Tracking Number", official: false }
+        ],
+        estimatedCost: 0,
+        estimatedDurationMins: 10,
+        estimatedDays: 7,
+        officeTimings: "Speed Post delivery hours",
+        holidayNotes: "Typically delivered within 7–10 days post police clearance",
+        dependsOn: ["pass-4"]
+      }
+    ]
   }
 ];
 
@@ -435,10 +646,10 @@ const performSmartSearch = async (q, municipality) => {
 
   if (!q || q.trim() === "") {
     let all = rawTasksCache.map((t) => sanitizeTask(t));
-    if (municipality) {
+    if (municipality && municipality.toUpperCase() !== "ALL") {
       const targetMun = municipality.trim().toLowerCase();
       all = all.filter(
-        (t) => t.municipality && t.municipality.toLowerCase() === targetMun
+        (t) => t.municipality && (t.municipality.toLowerCase() === targetMun || t.municipality.toLowerCase() === "statewide")
       );
     }
     return { directMatches: all, recommendations: [], relatedConcepts: [] };
@@ -491,17 +702,17 @@ const performSmartSearch = async (q, municipality) => {
     });
   });
 
-  // 4. Apply Municipality Filter if provided
+  // 4. Apply Municipality Filter if provided (Always include STATEWIDE tasks like Passport)
   let filteredDirect = directMatches;
   let filteredRecs = recommendations;
 
-  if (municipality) {
+  if (municipality && municipality.toUpperCase() !== "ALL") {
     const targetMun = municipality.trim().toLowerCase();
     filteredDirect = filteredDirect.filter(
-      (t) => t.municipality && t.municipality.toLowerCase() === targetMun
+      (t) => t.municipality && (t.municipality.toLowerCase() === targetMun || t.municipality.toLowerCase() === "statewide")
     );
     filteredRecs = filteredRecs.filter(
-      (t) => t.municipality && t.municipality.toLowerCase() === targetMun
+      (t) => t.municipality && (t.municipality.toLowerCase() === targetMun || t.municipality.toLowerCase() === "statewide")
     );
   }
 
@@ -539,8 +750,15 @@ export const searchTasks = async (req, res) => {
 export const getAllTasks = async (req, res) => {
   try {
     const { municipality } = req.query;
-    const { directMatches } = await performSmartSearch("", municipality);
-    res.json(directMatches);
+    if (!fuseIndex) await buildFuseIndex();
+    let all = rawTasksCache.map((t) => sanitizeTask(t));
+    if (municipality && municipality.toUpperCase() !== "ALL") {
+      const targetMun = municipality.trim().toLowerCase();
+      all = all.filter(
+        (t) => t.municipality && (t.municipality.toLowerCase() === targetMun || t.municipality.toLowerCase() === "statewide")
+      );
+    }
+    res.json(all);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

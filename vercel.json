@@ -1,0 +1,9 @@
+{
+  "outputDirectory": "Statitude/frontend/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

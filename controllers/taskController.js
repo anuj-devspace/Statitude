@@ -18,10 +18,12 @@ export const CIVIC_SYNONYMS = {
 
   // Business, Trade & Commercial
   shop: ["shop act", "gumasta", "trade license", "commercial"],
+  shops: ["shop act", "gumasta", "trade license", "commercial"],
   shope: ["shop act", "gumasta", "trade license"],
   dukan: ["shop act", "gumasta", "trade license", "business"],
   dukaan: ["shop act", "gumasta", "trade license", "business"],
-  store: ["shop act", "gumasta", "commercial"],
+  store: ["shop act", "gumasta", "commercial", "trade license", "business registration"],
+  stores: ["shop act", "gumasta", "commercial", "trade license", "business registration"],
   retail: ["shop act", "gumasta", "commercial"],
   business: ["business registration", "udyam", "gumasta", "trade license"],
   startup: ["business registration", "udyam", "msme"],
@@ -40,12 +42,18 @@ export const CIVIC_SYNONYMS = {
   msme: ["udyam", "business registration"],
 
   // Travel, Passport & Abroad
-  passport: ["passport", "travel document", "mea"],
+  passport: ["passport", "travel document", "mea", "police verification"],
+  passports: ["passport", "travel document"],
   pasport: ["passport"],
   abroad: ["passport", "visa", "travel document"],
   foreign: ["passport", "visa"],
   travel: ["passport", "travel document"],
-  flight: ["passport", "travel document"],
+  flight: ["passport", "travel document", "visa"],
+  flights: ["passport", "travel document", "visa"],
+  plane: ["passport", "travel document"],
+  airplane: ["passport", "travel document"],
+  air: ["passport", "travel document"],
+  airport: ["passport", "travel document"],
   visa: ["passport", "travel document"],
   trip: ["passport", "travel document"],
   videsh: ["passport"],
@@ -149,10 +157,10 @@ const performSmartSearch = async (q, municipality) => {
 
   if (!q || q.trim() === "") {
     let all = rawTasksCache.map((t) => sanitizeTask(t));
-    if (municipality) {
+    if (municipality && municipality.toUpperCase() !== "ALL") {
       const targetMun = municipality.trim().toLowerCase();
       all = all.filter(
-        (t) => t.municipality && t.municipality.toLowerCase() === targetMun
+        (t) => t.municipality && (t.municipality.toLowerCase() === targetMun || t.municipality.toLowerCase() === "statewide")
       );
     }
     return { directMatches: all, recommendations: [], relatedConcepts: [] };
@@ -205,17 +213,17 @@ const performSmartSearch = async (q, municipality) => {
     });
   });
 
-  // 4. Apply Municipality Filter if provided
+  // 4. Apply Municipality Filter if provided (Always include STATEWIDE tasks like Passport)
   let filteredDirect = directMatches;
   let filteredRecs = recommendations;
 
-  if (municipality) {
+  if (municipality && municipality.toUpperCase() !== "ALL") {
     const targetMun = municipality.trim().toLowerCase();
     filteredDirect = filteredDirect.filter(
-      (t) => t.municipality && t.municipality.toLowerCase() === targetMun
+      (t) => t.municipality && (t.municipality.toLowerCase() === targetMun || t.municipality.toLowerCase() === "statewide")
     );
     filteredRecs = filteredRecs.filter(
-      (t) => t.municipality && t.municipality.toLowerCase() === targetMun
+      (t) => t.municipality && (t.municipality.toLowerCase() === targetMun || t.municipality.toLowerCase() === "statewide")
     );
   }
 

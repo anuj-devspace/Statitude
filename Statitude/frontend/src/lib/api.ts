@@ -123,9 +123,9 @@ export const api = {
       body: formData,
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      throw new Error(data.message || 'Failed to upload proof document');
+      throw new Error(data.error || data.message || 'Failed to upload proof document');
     }
     return data;
   },

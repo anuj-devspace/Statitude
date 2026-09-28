@@ -131,14 +131,14 @@ export const useTaskStore = create<TaskState>((set, get) => ({
 
       // Client-side fallback if server search returned empty but we have loaded tasks
       if (responseObj.directMatches.length === 0 && responseObj.recommendations.length === 0) {
-        const lowerQ = q.toLowerCase();
+        const lowerQ = q.toLowerCase().trim();
         const allTasks = get().tasks;
         const matched = allTasks.filter(
           (t) =>
             t.title.toLowerCase().includes(lowerQ) ||
-            t.keywords.some((k) => k.toLowerCase().includes(lowerQ)) ||
-            t.category.toLowerCase().includes(lowerQ) ||
-            t.steps.some((s) => s.title.toLowerCase().includes(lowerQ))
+            (t.keywords && t.keywords.some((k) => k.toLowerCase().includes(lowerQ))) ||
+            (t.category && t.category.toLowerCase().includes(lowerQ)) ||
+            (t.steps && t.steps.some((s) => s.title.toLowerCase().includes(lowerQ)))
         );
 
         if (matched.length > 0) {
@@ -149,18 +149,13 @@ export const useTaskStore = create<TaskState>((set, get) => ({
             directMatches: matched,
             recommendations: [],
           };
-        } else if (allTasks.length > 0) {
-          // If no direct keyword match, show all tasks as recommendations so user never dead-ends!
+        } else {
           responseObj = {
             query: q,
-            totalCount: allTasks.length,
-            relatedConcepts: ['municipal services'],
+            totalCount: 0,
+            relatedConcepts: [],
             directMatches: [],
-            recommendations: allTasks.map((t) => ({
-              ...t,
-              matchType: 'recommended' as const,
-              matchReason: `Recommended municipal service for "${q}"`,
-            })),
+            recommendations: [],
           };
         }
       }
