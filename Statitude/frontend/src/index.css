@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* ── Statitude Design Tokens ──────────────────────────────
    Palette from the brand system:
    Dossier Navy  #16233A   — primary dark surface
