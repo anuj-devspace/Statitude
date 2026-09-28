@@ -6,7 +6,12 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /* ── API base URL ─────────────────────────────────────── */
-export const API_BASE = import.meta.env.VITE_API_URL || "/api";
+const rawApiUrl = import.meta.env.VITE_API_URL?.trim();
+export const API_BASE = rawApiUrl
+  ? (rawApiUrl.startsWith('http') 
+      ? (rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl.replace(/\/+$/, '')}/api`)
+      : (rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl.replace(/\/+$/, '')}/api`))
+  : "/api";
 
 /* ── Format rupees ────────────────────────────────────── */
 export function formatRupees(amount: number): string {
